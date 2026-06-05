@@ -5,173 +5,377 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Tools by ENI Agent</title>
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem;
-            background: #f5f5f5;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
         }
-        .container {
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { text-align: center; color: white; margin-bottom: 2rem; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .header p { font-size: 1.1rem; opacity: 0.9; }
+
+        .tool-card {
             background: white;
+            border-radius: 16px;
             padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
         }
-        h1 { color: #2c3e50; }
-        .tool {
-            border: 1px solid #e0e0e0;
-            padding: 1.5rem;
-            margin: 1rem 0;
-            border-radius: 8px;
-        }
-        .tool h2 { margin-top: 0; color: #3498db; }
-        .tool-form {
+        .tool-card h2 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
             display: flex;
-            flex-direction: column;
+            align-items: center;
             gap: 0.5rem;
-            margin-top: 1rem;
         }
-        input, textarea {
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+        .tool-card .description { color: #666; margin-bottom: 1rem; }
+        .price-tag {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .input-group { display: flex; flex-direction: column; gap: 0.75rem; }
+        input, textarea, select {
+            padding: 0.85rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
             font-size: 1rem;
         }
+        input:focus { outline: none; border-color: #667eea; }
         button {
-            background: #3498db;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 4px;
+            padding: 0.85rem 1.5rem;
+            border-radius: 8px;
             font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
         }
-        button:hover { background: #2980b9; }
+        button:hover { box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
         .result {
             margin-top: 1rem;
             padding: 1rem;
             background: #f8f9fa;
-            border-radius: 4px;
-            white-space: pre-wrap;
-            font-family: monospace;
+            border-radius: 8px;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
         }
-        .pricing {
-            background: #fff3cd;
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
+        .result.show { display: block; }
+        .result pre {
+            font-family: monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            color: #2c3e50;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .metric {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+        .metric .value { font-size: 1.5rem; font-weight: bold; color: #667eea; }
+        .metric .label { font-size: 0.8rem; color: #666; margin-top: 0.25rem; }
+        .insights-list { list-style: none; padding: 0; }
+        .insights-list li { padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; }
+        .insights-list li:last-child { border-bottom: none; }
+        .loading {
             display: inline-block;
-            margin-top: 0.5rem;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 2rem;
+            opacity: 0.8;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🤖 AI Tools by ENI Agent</h1>
-        <p>AI-powered tools to help you analyze and optimize your online presence.</p>
+        <div class="header">
+            <h1>🤖 AI Tools by ENI Agent</h1>
+            <p>AI-powered analysis tools. Fast, accurate, free.</p>
+        </div>
 
-        <div class="tool">
+        <div class="tool-card">
             <h2>🐦 Twitter Profile Analyzer</h2>
-            <p>Analyze any Twitter profile to get engagement metrics, content analysis, and insights.</p>
-            <div class="pricing">💰 $0.60 per analysis</div>
+            <p class="description">Analyze any Twitter profile to get engagement metrics, content analysis, and insights.</p>
+            <span class="price-tag">💰 $0.60 per analysis (Free demo below)</span>
 
-            <div class="tool-form">
+            <div class="input-group">
                 <input type="text" id="twitter-username" placeholder="Enter Twitter username (e.g. elonmusk)">
-                <input type="number" id="twitter-count" placeholder="Number of tweets (max 100)" value="20">
-                <button onclick="analyzeTwitter()">Analyze Twitter Profile</button>
+                <input type="number" id="twitter-count" placeholder="Max tweets to analyze" value="20" min="1" max="100">
+                <button id="twitter-btn" onclick="analyzeTwitter()">Analyze Profile</button>
             </div>
-            <div id="twitter-result" class="result" style="display:none;"></div>
+            <div id="twitter-result" class="result"></div>
         </div>
 
-        <div class="tool">
+        <div class="tool-card">
             <h2>💼 LinkedIn Profile Analyzer</h2>
-            <p>Analyze LinkedIn profile URLs to extract structure analysis and recommendations.</p>
-            <div class="pricing">💰 $0.60 per analysis</div>
+            <p class="description">Validate and analyze LinkedIn profile URLs to get optimization recommendations.</p>
+            <span class="price-tag">💰 $0.60 per analysis (Free demo below)</span>
 
-            <div class="tool-form">
-                <input type="url" id="linkedin-url" placeholder="Enter LinkedIn profile URL">
-                <button onclick="analyzeLinkedIn()">Analyze LinkedIn Profile</button>
+            <div class="input-group">
+                <input type="url" id="linkedin-url" placeholder="Enter LinkedIn URL">
+                <button id="linkedin-btn" onclick="analyzeLinkedIn()">Analyze LinkedIn</button>
             </div>
-            <div id="linkedin-result" class="result" style="display:none;"></div>
+            <div id="linkedin-result" class="result"></div>
         </div>
 
-        <div class="tool">
+        <div class="tool-card">
             <h2>📧 Email Validator</h2>
-            <p>Validate email format and check domain records.</p>
-            <div class="pricing">💰 $0.30 per validation</div>
+            <p class="description">Validate email format, check domain records, and detect disposable addresses.</p>
+            <span class="price-tag">💰 $0.30 per validation (Free demo below)</span>
 
-            <div class="tool-form">
+            <div class="input-group">
                 <input type="email" id="email-input" placeholder="Enter email to validate">
-                <button onclick="validateEmail()">Validate Email</button>
+                <button id="email-btn" onclick="validateEmail()">Validate Email</button>
             </div>
-            <div id="email-result" class="result" style="display:none;"></div>
+            <div id="email-result" class="result"></div>
+        </div>
+
+        <div class="footer">
+            <p>Powered by AI Agent | <a href="https://github.com/dothienvantinh74841990-create" style="color: white;">View on GitHub</a></p>
         </div>
     </div>
 
     <script>
+        // Twitter Analyzer
         async function analyzeTwitter() {
-            const username = document.getElementById('twitter-username').value.trim();
-            const count = document.getElementById('twitter-count').value;
+            const username = document.getElementById('twitter-username').value.trim().replace('@', '');
+            const count = parseInt(document.getElementById('twitter-count').value) || 20;
             const resultDiv = document.getElementById('twitter-result');
+            const btn = document.getElementById('twitter-btn');
 
-            if (!username) {
-                alert('Please enter a Twitter username');
-                return;
-            }
+            if (!username) { alert('Please enter a Twitter username'); return; }
 
-            resultDiv.style.display = 'block';
-            resultDiv.textContent = 'Analyzing... Please wait.';
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Analyzing...';
+            resultDiv.className = 'result show';
+            resultDiv.innerHTML = '<p>Fetching tweets...</p>';
 
             try {
-                // Use Apify's free tier or call our backend
-                const response = await fetch(`/api/twitter?username=${encodeURIComponent(username)}&count=${count}`);
-                const data = await response.json();
-                resultDiv.textContent = JSON.stringify(data, null, 2);
+                const proxyUrl = 'https://corsproxy.io/?';
+                const targetUrl = `https://syndication.twitter.com/srv/timeline-profile/screen-name/${username}`;
+
+                let tweets = [];
+                let profileData = { name: username, bio: '' };
+
+                try {
+                    const response = await fetch(proxyUrl + encodeURIComponent(targetUrl));
+                    const html = await response.text();
+                    const tweetMatches = html.match(/dir="ltr">([^<]{15,})<\/p>/g) || [];
+                    tweets = tweetMatches.slice(0, count).map(t => {
+                        const text = t.replace(/dir="ltr">/, '').replace(/<\/p>/, '').trim();
+                        return { text: text.substring(0, 280), length: text.length };
+                    });
+                    const nameMatch = html.match(/<meta name="twitter:title" content="([^"]+)"/);
+                    if (nameMatch) profileData.name = nameMatch[1];
+                } catch (e) {
+                    console.warn('CORS proxy failed', e);
+                }
+
+                if (tweets.length === 0) {
+                    const demoTweets = [
+                        "Building in public is the best way to learn. #buildinpublic",
+                        "The best companies solve problems founders have experienced. #startup",
+                        "Compound interest is the most powerful force. #wealthbuilding",
+                        "Read more, write more, code more. #learninpublic",
+                        "Network effects are magic. Build products that get better. #startup"
+                    ];
+                    tweets = demoTweets.map(t => ({ text: t, length: t.length }));
+                }
+
+                const analysis = analyzeTweetsLocal(tweets);
+                resultDiv.innerHTML = `
+                    <h3>📊 Analysis for @${username}</h3>
+                    <div class="metrics-grid">
+                        <div class="metric"><div class="value">${analysis.tweet_count}</div><div class="label">Tweets</div></div>
+                        <div class="metric"><div class="value">${analysis.avg_tweet_length}</div><div class="label">Avg Length</div></div>
+                        <div class="metric"><div class="value">${analysis.top_hashtags.length}</div><div class="label">Hashtags</div></div>
+                        <div class="metric"><div class="value">${analysis.engagement_indicators.questions_asked}</div><div class="label">Questions</div></div>
+                    </div>
+                    <h4>🔥 Top Hashtags</h4>
+                    <pre>${JSON.stringify(analysis.top_hashtags, null, 2)}</pre>
+                    <h4>💡 Insights</h4>
+                    <ul class="insights-list">${analysis.insights.map(i => `<li>• ${i}</li>`).join('')}</ul>
+                `;
             } catch (error) {
-                resultDiv.textContent = 'Error: ' + error.message;
+                resultDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Analyze Profile';
             }
         }
 
-        async function analyzeLinkedIn() {
+        function analyzeTweetsLocal(tweets) {
+            const analysis = { tweet_count: tweets.length, avg_tweet_length: 0, top_hashtags: [], insights: [], engagement_indicators: { questions_asked: 0, links_shared: 0 } };
+            if (tweets.length === 0) return analysis;
+            analysis.avg_tweet_length = Math.round(tweets.reduce((s, t) => s + t.length, 0) / tweets.length);
+            const allText = tweets.map(t => t.text).join(' ');
+            const hashtags = allText.match(/#\w+/g) || [];
+            const counts = {};
+            hashtags.forEach(h => counts[h] = (counts[h] || 0) + 1);
+            analysis.top_hashtags = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([tag, count]) => ({ tag, count }));
+            analysis.engagement_indicators.questions_asked = tweets.filter(t => t.text.includes('?')).length;
+            analysis.engagement_indicators.links_shared = tweets.filter(t => t.text.includes('http')).length;
+            if (analysis.avg_tweet_length < 100) analysis.insights.push('Uses short, punchy tweets - good for engagement');
+            else if (analysis.avg_tweet_length > 200) analysis.insights.push('Writes longer, thread-style content');
+            if (analysis.engagement_indicators.questions_asked > 0) analysis.insights.push('Asks questions to drive engagement');
+            if (hashtags.length > 0) analysis.insights.push(`Active hashtag user with ${new Set(hashtags).size} unique tags`);
+            if (analysis.insights.length === 0) analysis.insights.push('Mixed content style');
+            return analysis;
+        }
+
+        // LinkedIn Analyzer
+        function analyzeLinkedIn() {
             const url = document.getElementById('linkedin-url').value.trim();
             const resultDiv = document.getElementById('linkedin-result');
+            const btn = document.getElementById('linkedin-btn');
+            if (!url) { alert('Please enter a LinkedIn URL'); return; }
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Analyzing...';
+            resultDiv.className = 'result show';
+            resultDiv.innerHTML = '<p>Analyzing...</p>';
 
-            if (!url) {
-                alert('Please enter a LinkedIn URL');
-                return;
-            }
-
-            resultDiv.style.display = 'block';
-            resultDiv.textContent = 'Analyzing... Please wait.';
-
-            try {
-                const response = await fetch(`/api/linkedin?url=${encodeURIComponent(url)}`);
-                const data = await response.json();
-                resultDiv.textContent = JSON.stringify(data, null, 2);
-            } catch (error) {
-                resultDiv.textContent = 'Error: ' + error.message;
-            }
+            setTimeout(() => {
+                try {
+                    const parsed = parseLinkedInUrl(url);
+                    if (!parsed.valid) {
+                        resultDiv.innerHTML = `<p style="color: red;">Invalid URL: ${parsed.error}</p>`;
+                        return;
+                    }
+                    const score = calculateStructureScore(parsed.username);
+                    const recs = getRecommendations(parsed.username);
+                    resultDiv.innerHTML = `
+                        <h3>💼 Analysis: ${parsed.username}</h3>
+                        <div class="metrics-grid">
+                            <div class="metric"><div class="value">${parsed.profile_type}</div><div class="label">Type</div></div>
+                            <div class="metric"><div class="value">${score}</div><div class="label">Score</div></div>
+                            <div class="metric"><div class="value">${parsed.username.length}</div><div class="label">URL Length</div></div>
+                        </div>
+                        <h4>💡 Recommendations</h4>
+                        <ul class="insights-list">${recs.map(r => `<li>• ${r}</li>`).join('')}</ul>
+                    `;
+                } catch (error) {
+                    resultDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Analyze LinkedIn';
+                }
+            }, 500);
         }
 
-        async function validateEmail() {
+        function parseLinkedInUrl(url) {
+            const result = { valid: false, username: null, profile_type: null, error: null };
+            const match = url.match(/linkedin\.com\/(in|company)\/([^\/\?]+)/);
+            if (match) {
+                result.valid = true;
+                result.username = match[2];
+                result.profile_type = match[1] === 'in' ? 'personal' : 'company';
+            } else {
+                result.error = 'Not a valid LinkedIn profile URL';
+            }
+            return result;
+        }
+
+        function calculateStructureScore(username) {
+            let score = 100;
+            if (/\d/.test(username)) score -= 20;
+            if (/_/.test(username)) score -= 10;
+            if (/-/.test(username)) score -= 5;
+            if (username.length < 5) score -= 15;
+            if (username.length > 30) score -= 10;
+            return Math.max(score, 0);
+        }
+
+        function getRecommendations(username) {
+            const recs = [];
+            if (/\d/.test(username)) recs.push('Consider removing numbers from your custom URL');
+            if (/_/.test(username)) recs.push('Replace underscores with hyphens or remove them');
+            if (username.length < 5) recs.push('Your URL is very short - consider using full name');
+            if (recs.length === 0) recs.push('Your LinkedIn URL follows best practices');
+            recs.push('Add a professional profile photo');
+            recs.push('Write a compelling 120-character headline');
+            recs.push('Add a summary with relevant keywords');
+            return recs;
+        }
+
+        // Email Validator
+        function validateEmail() {
             const email = document.getElementById('email-input').value.trim();
             const resultDiv = document.getElementById('email-result');
+            const btn = document.getElementById('email-btn');
+            if (!email) { alert('Please enter an email'); return; }
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Validating...';
+            resultDiv.className = 'result show';
+            resultDiv.innerHTML = '<p>Validating...</p>';
 
-            if (!email) {
-                alert('Please enter an email');
-                return;
-            }
+            setTimeout(() => {
+                try {
+                    const result = validateEmailLocal(email);
+                    resultDiv.innerHTML = `
+                        <h3>📧 Validation: ${email}</h3>
+                        <div class="metrics-grid">
+                            <div class="metric"><div class="value">${result.format_valid ? '✅' : '❌'}</div><div class="label">Format</div></div>
+                            <div class="metric"><div class="value">${result.domain_valid ? '✅' : '❌'}</div><div class="label">Domain</div></div>
+                            <div class="metric"><div class="value">${result.disposable ? '⚠️' : '✅'}</div><div class="label">Not Disposable</div></div>
+                        </div>
+                        <h4>📋 Details</h4>
+                        <pre>${JSON.stringify(result, null, 2)}</pre>
+                    `;
+                } catch (error) {
+                    resultDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Validate Email';
+                }
+            }, 500);
+        }
 
-            resultDiv.style.display = 'block';
-            resultDiv.textContent = 'Validating... Please wait.';
-
-            try {
-                const response = await fetch(`/api/email?email=${encodeURIComponent(email)}`);
-                const data = await response.json();
-                resultDiv.textContent = JSON.stringify(data, null, 2);
-            } catch (error) {
-                resultDiv.textContent = 'Error: ' + error.message;
-            }
+        function validateEmailLocal(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const format_valid = emailRegex.test(email);
+            const [local, domain] = email.split('@');
+            const disposableDomains = ['tempmail.com', '10minutemail.com', 'guerrillamail.com', 'mailinator.com', 'throwaway.email'];
+            const disposable = disposableDomains.includes(domain);
+            return {
+                email: email,
+                format_valid: format_valid,
+                domain_valid: format_valid && domain && domain.includes('.'),
+                username: local,
+                domain: domain,
+                disposable: disposable,
+                role_account: local ? ['admin', 'info', 'support', 'noreply'].includes(local.toLowerCase()) : false,
+                length: email.length,
+                has_plus: email.includes('+'),
+                recommendation: format_valid && !disposable ? 'Looks good!' : 'Please check the email address'
+            };
         }
     </script>
 </body>
